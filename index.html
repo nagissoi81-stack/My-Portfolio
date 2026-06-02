@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UI/UX Designer</title>
     <meta name="description" content="Expert in designing and building responsive websites with excellent UX. High-performance digital solutions tailored for a seamless user experience.">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -242,7 +242,8 @@
 /* إخفاء النص على الشاشات الصغيرة جداً وترك الأيقونة فقط */
 @media (max-width: 576px) {
     .whatsapp-float span {
-        display: none;
+                color: white !important;
+                display: none !important;
     }
     .whatsapp-float {
         padding: 12px;
@@ -256,15 +257,16 @@
 <body>
     <video autoplay muted loop playsinline class="video-background">
         <source src="video.mp4" type="video/mp4">
+        <track kind="subtitles" src="video-en.vtt" srclang="en" label="English">
+        <track kind="subtitles" src="video-ar.vtt" srclang="ar" label="العربية">
+        <track kind="descriptions" src="video-descriptions.vtt" srclang="en" label="Descriptions">
         متصفحك لا يدعم تشغيل الفيديو.
     </video>
     <div class="overlay"></div>
 
-    <nav style="position: absolute; top: 0; width: 100%; padding: 20px; z-index: 10;">
-        <img src="LOGO.PNG.png" alt="SCUERCODE Logo" style="height: 50px;">
     </nav>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#"> <strong> NAGI </strong> <span class="text-primary"> <b>Alshaikh</b></span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
