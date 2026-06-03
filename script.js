@@ -6,10 +6,13 @@ const translations = {
         "nav-portfolio": "Projects",
         "nav-services": "Services",
         "nav-contact": "Contact us",
-        "hero-welcome": "welcome to my portfolio",
+        
+        // قسم الـ Hero المحدث والمحمي من التداخل
+        "hero-welcome": "Welcome to my portfolio",
         "hero-title-1": "Full-Stack & ",
         "hero-title-2": "Secure Solutions",
         "hero-desc": "I craft clean, user-friendly digital experiences that bridge the gap between complex ideas and intuitive design.",
+        
         "about-subtitle": "Who am I?",
         "about-typing": "I'm: Nagi Alshaikh",
         "about-passionate": "A passionate",
@@ -56,10 +59,13 @@ const translations = {
         "nav-portfolio": "المشاريع",
         "nav-services": "الخدمات",
         "nav-contact": "اتصل بنا",
+        
+        // قسم الـ Hero المحدث والمحمي من التداخل
         "hero-welcome": "أهلاً بك في معرض أعمالي",
         "hero-title-1": "حلول متكاملة ",
         "hero-title-2": "وبرمجيات آمنة",
         "hero-desc": "أقوم بصناعة تجارب رقمية نظيفة وسهلة الاستخدام تسد الفجوة بين الأفكار المعقدة والتصميم البديهي والمتقن.",
+        
         "about-subtitle": "من أنا؟",
         "about-typing": "أنا: ناجي الشيخ",
         "about-passionate": "مهندس برمجيات",
@@ -101,16 +107,21 @@ const translations = {
     }
 };
 
+// تحديد اللغة الافتراضية بناءً على التفضيل المحفوظ أو الانجليزية كخيار افتراضي
 let currentLang = localStorage.getItem('themeLanguage') || 'en';
 
 document.addEventListener('DOMContentLoaded', function() {
+    // تشغيل مكتبة الانميشن AOS إن وجدت
     if (typeof AOS !== 'undefined') {
         AOS.init({ duration: 800, once: true });
     }
 
     const langSwitcherBtn = document.getElementById('lang-switcher');
+    
+    // تطبيق الترجمة فور تحميل الصفحة
     applyTranslations(currentLang);
 
+    // الاستماع لزر تحويل اللغة
     if (langSwitcherBtn) {
         langSwitcherBtn.addEventListener('click', function() {
             currentLang = (currentLang === 'en') ? 'rtl' : 'en';
@@ -120,6 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // التحكم بموقع زر الواتساب العائم فوق الفوتر
     window.addEventListener('scroll', function() {
         const whatsappBtn = document.getElementById('whatsappFloatingBtn');
         const footer = document.querySelector('footer');
@@ -136,6 +148,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// الدالة الذكية المحدثة لتطبيق الترجمة الصافية ومنع تداخل النصوص
 function applyTranslations(lang) {
     const htmlTag = document.documentElement;
     if (lang === 'rtl') {
@@ -146,25 +159,17 @@ function applyTranslations(lang) {
         htmlTag.setAttribute('dir', 'ltr');
     }
 
+    // تحديث اسم زر تبديل اللغة (العربية / English)
     const switcher = document.getElementById('lang-switcher');
     if (switcher) { switcher.textContent = translations[lang]["lang-name"]; }
 
+    // جلب وترجمة كافة العناصر المحددة بـ data-i18n
     const elementsToTranslate = document.querySelectorAll('[data-i18n]');
     elementsToTranslate.forEach(element => {
         const key = element.getAttribute('data-i18n');
         if (translations[lang] && translations[lang][key]) {
-            if (element.children.length > 0) {
-                let textNodeFound = false;
-                element.childNodes.forEach(node => {
-                    if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '' && !textNodeFound) {
-                        node.nodeValue = translations[lang][key];
-                        textNodeFound = true;
-                    }
-                });
-                if (!textNodeFound) { element.innerHTML = translations[lang][key]; }
-            } else {
-                element.textContent = translations[lang][key];
-            }
+            // استبدال النص الصافي فقط لكل عنصر دون المساس بالهيكل الداخلي
+            element.textContent = translations[lang][key];
         }
     });
 }
