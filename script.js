@@ -1,0 +1,170 @@
+const translations = {
+    en: {
+        "lang-name": "العربية",
+        "nav-home": "Home",
+        "nav-about": "About",
+        "nav-portfolio": "Projects",
+        "nav-services": "Services",
+        "nav-contact": "Contact us",
+        "hero-welcome": "welcome to my portfolio",
+        "hero-title-1": "Full-Stack & ",
+        "hero-title-2": "Secure Solutions",
+        "hero-desc": "I craft clean, user-friendly digital experiences that bridge the gap between complex ideas and intuitive design.",
+        "about-subtitle": "Who am I?",
+        "about-typing": "I'm: Nagi Alshaikh",
+        "about-passionate": "A passionate",
+        "about-role": "Full-Stack Developer",
+        "about-desc": "Dedicated to creating meaningful digital experiences. I specialize in backend architecture, structural security, and responsive layouts.",
+        "skills-subtitle": "My Tech Stack",
+        "skills-title": "Software & Tools I Use",
+        "port-subtitle": "My Creative Work",
+        "port-title": "Featured Projects",
+        "proj1-title": "Smart Farming Solution",
+        "proj1-desc": "An automated monitoring and server protection system for sustainable agriculture, optimized for secure tracking and real-time dashboard analysis.",
+        "proj2-title": "Nova Store",
+        "proj2-desc": "A premium modern e-commerce experience featuring bilingual interfaces, secure checkout capabilities, fluid animations, and a high-performance visual catalog.",
+        "proj3-title": "Prayer Timer Hub",
+        "proj3-desc": "A precise calculation engine and interactive timer built with deep attention to regional criteria, responsive design, and intuitive temporal indicators.",
+        "offer-subtitle": "What I Offer",
+        "offer-title": "Professional Solutions for Your Digital Growth",
+        "offer-card1-title": "High-Speed Development",
+        "offer-card1-desc": "Building websites optimized for 95+ Lighthouse scores, ensuring your users never wait for a page to load.",
+        "offer-card2-title": "UI/UX Design",
+        "offer-card2-desc": "Creating intuitive and aesthetically pleasing interfaces that convert visitors into loyal customers.",
+        "offer-card3-title": "Secure Coding & Audits",
+        "offer-card3-desc": "Implementing strict input validation and defense controls to build applications fully resilient against injection flaws.",
+        "perf-badge": "Industry-Leading Performance",
+        "perf-title": "Why My Code Stands Out?",
+        "perf-lead": "I don't just build websites; I engineer high-speed digital experiences. Using Google's Lighthouse standards, I ensure your site is:",
+        "perf-li1-bold": "Lightning Fast:",
+        "perf-li1-text": " Optimized for instant loading on all devices.",
+        "perf-li2-bold": "SEO Ready:",
+        "perf-li2-text": " Structured to rank high on search engines.",
+        "perf-btn": "Get a High-Performance Site",
+        "perf-audit-title": "Live Lighthouse Audit Results",
+        "perf-score": "Score: 98% Optimized",
+        "contact-title": "Start Your Project",
+        "contact-btn": "Send Message",
+        "whatsapp-text": "Contact via WhatsApp",
+        "footer-rights": "© 2026 All Rights Reserved.",
+        "proj-link-live": "Visit Project"
+    },
+    rtl: {
+        "lang-name": "English",
+        "nav-home": "الرئيسية",
+        "nav-about": "من أنا",
+        "nav-portfolio": "المشاريع",
+        "nav-services": "الخدمات",
+        "nav-contact": "اتصل بنا",
+        "hero-welcome": "أهلاً بك في معرض أعمالي",
+        "hero-title-1": "حلول متكاملة ",
+        "hero-title-2": "وبرمجيات آمنة",
+        "hero-desc": "أقوم بصناعة تجارب رقمية نظيفة وسهلة الاستخدام تسد الفجوة بين الأفكار المعقدة والتصميم البديهي والمتقن.",
+        "about-subtitle": "من أنا؟",
+        "about-typing": "أنا: ناجي الشيخ",
+        "about-passionate": "مهندس برمجيات",
+        "about-role": "ومطور تطبيقات متكاملة (Full-Stack)",
+        "about-desc": "مكرس جهودي لإنشاء تجارب رقمية ذات مغزى. أتخصص في بناء الأنظمة الخلفية، حماية السيرفرات، وتصميم واجهات متجاوبة بكفاءة عالية.",
+        "skills-subtitle": "تقنياتي وأدواتي",
+        "skills-title": "البرامج والأدوات التي أستخدمها",
+        "port-subtitle": "أبرز أعمالي الرقمية",
+        "port-title": "معرض المشاريع الحالية",
+        "proj1-title": "مشروع الزراعة الذكية",
+        "proj1-desc": "نظام أتمتة ومراقبة ذكي مخصص للزراعة المستدامة وحماية السيرفرات، مهيأ بالكامل لتتبع البيانات الفورية وتحليل لوحات التحكم بأعلى المعايير الأمنية.",
+        "proj2-title": "متجر نوفا الإلكتروني",
+        "proj2-desc": "تجربة تجارة إلكترونية عصرية ومميزة تدعم اللغتين العربية والإنجليزية، وتتميز بنظام دفع آمن، وحركات تفاعلية سلسة وعرض منتجات عالي الأداء.",
+        "proj3-title": "ساعة مؤقت الصلوات",
+        "proj3-desc": "محرك حساب دقيق ومؤقت تفاعلي تم بناؤه مع التركيز التام على المعايير الجغرافية المحلية، التصميم المتجاوب، والمؤشرات الزمنية البديهية.",
+        "offer-subtitle": "ماذا أقدم لكم",
+        "offer-title": "حلول برمجية احترافية لنمو أعمالك الرقمية",
+        "offer-card1-title": "تطوير فائق السرعة",
+        "offer-card1-desc": "بناء مواقع ويب محسنة بأعلى معايير الـ Lighthouse لضمان ألا ينتظر عملاؤك طويلاً لتحميل الصفحة.",
+        "offer-card2-title": "تصميم الـ UI/UX",
+        "offer-card2-desc": "إنشاء واجهات مرئية بديهية وجذابة تساهم بفاعلية في تحويل زوار موقعك إلى عملاء دائمين.",
+        "offer-card3-title": "برمجة آمنة وفحص ثغرات",
+        "offer-card3-desc": "تطبيق ضوابط تحقق صارمة على المدخلات لحماية الأنظمة والتطبيقات بشكل كامل ضد محاولات الحقن والاختراق الخبيثة.",
+        "perf-badge": "أداء رائد في السوق الرقمي",
+        "perf-title": "ما الذي يجعل الكود الخاص بي مميزاً؟",
+        "perf-lead": "أنا لا أقوم بمجرد بناء مواقع عادية؛ بل أصمم تجارب رقمية فائقة السرعة. بالاعتماد على معايير Google أضمن لك موقعاً:",
+        "perf-li1-bold": "سريع كالبرق:",
+        "perf-li1-text": " مهيأ للتحميل الفوري والمباشر على كافة أنواع الشاشات.",
+        "perf-li2-bold": "مهيأ للـ SEO:",
+        "perf-li2-text": " مبني برمجياً بشكل سليم لتصدر محركات البحث باستمرار.",
+        "perf-btn": "احصل على موقع عالي الأداء الآن",
+        "perf-audit-title": "نتائج فحص Lighthouse الحي والمباشر",
+        "perf-score": "النتيجة: موقع محسن بنسبة 98%",
+        "contact-title": "ابدأ مشروعك الرقمي اليوم",
+        "contact-btn": "إرسال الرسالة",
+        "whatsapp-text": "تواصل عبر الواتساب",
+        "footer-rights": "© 2026 جميع الحقوق محفوظة لـ ناجي الشيخ.",
+        "proj-link-live": "زيارة المشروع"
+    }
+};
+
+let currentLang = localStorage.getItem('themeLanguage') || 'en';
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof AOS !== 'undefined') {
+        AOS.init({ duration: 800, once: true });
+    }
+
+    const langSwitcherBtn = document.getElementById('lang-switcher');
+    applyTranslations(currentLang);
+
+    if (langSwitcherBtn) {
+        langSwitcherBtn.addEventListener('click', function() {
+            currentLang = (currentLang === 'en') ? 'rtl' : 'en';
+            localStorage.setItem('themeLanguage', currentLang);
+            applyTranslations(currentLang);
+            if (typeof AOS !== 'undefined') { AOS.refresh(); }
+        });
+    }
+
+    window.addEventListener('scroll', function() {
+        const whatsappBtn = document.getElementById('whatsappFloatingBtn');
+        const footer = document.querySelector('footer');
+        if (whatsappBtn && footer) {
+            const footerRect = footer.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            if (footerRect.top < windowHeight) {
+                const overflow = windowHeight - footerRect.top;
+                whatsappBtn.style.bottom = (overflow + 20) + 'px';
+            } else {
+                whatsappBtn.style.bottom = '30px';
+            }
+        }
+    });
+});
+
+function applyTranslations(lang) {
+    const htmlTag = document.documentElement;
+    if (lang === 'rtl') {
+        htmlTag.setAttribute('lang', 'ar');
+        htmlTag.setAttribute('dir', 'rtl');
+    } else {
+        htmlTag.setAttribute('lang', 'en');
+        htmlTag.setAttribute('dir', 'ltr');
+    }
+
+    const switcher = document.getElementById('lang-switcher');
+    if (switcher) { switcher.textContent = translations[lang]["lang-name"]; }
+
+    const elementsToTranslate = document.querySelectorAll('[data-i18n]');
+    elementsToTranslate.forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+            if (element.children.length > 0) {
+                let textNodeFound = false;
+                element.childNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '' && !textNodeFound) {
+                        node.nodeValue = translations[lang][key];
+                        textNodeFound = true;
+                    }
+                });
+                if (!textNodeFound) { element.innerHTML = translations[lang][key]; }
+            } else {
+                element.textContent = translations[lang][key];
+            }
+        }
+    });
+}
