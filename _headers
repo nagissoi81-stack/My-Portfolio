@@ -8,4 +8,4 @@
     
     # الترويسات الإضافية لإغلاق تنبيهات Nikto بالكامل:
     Permissions-Policy = "geolocation=(), camera=(), microphone=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+    
