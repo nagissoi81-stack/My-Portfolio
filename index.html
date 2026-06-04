@@ -22,8 +22,10 @@
 </head>
 <body>
     <!-- فيديو الخلفية والمؤثرات -->
-    <video autoplay muted loop playsinline class="video-background">
-        <source src="video.mp4" type="video/mp4">
+   
+        <video autoplay muted loop playsinline preload="auto" class="video-background">
+  <source src="video.mp4" type="video/mp4">
+</video>
         متصفحك لا يدعم تشغيل الفيديو.
     </video>
     <div class="overlay"></div>
@@ -133,7 +135,7 @@
                             </div>
                             <div class="p-4 pb-0">
                                 <h4 class="fw-bold" data-i18n="proj1-title">Smart Farming Solution</h4>
-                                <p class="small text-muted" data-i18n="proj1-desc">An automated monitoring and server protection system for sustainable agriculture, optimized for secure tracking and real-time dashboard analysis.</p>
+                                <p class="small" data-i18n="proj1-desc"></p></p>
                                 <div class="mt-3 flex-wrap d-flex gap-1">
                                     <span class="badge bg-dark border text-white">Python</span>
                                     <span class="badge bg-dark border text-white">React</span>
