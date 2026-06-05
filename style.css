@@ -68,6 +68,30 @@ section { padding: 40px 0; }
 .about-card {
     border-left: 6px solid var(--primary-color) !important;
 }
+/* About Profile Image */
+.about-img-wrapper {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 0 25px rgba(13, 110, 253, 0.4);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%; /* غيّرها من top إلى هذا */
+}
+
+@media (max-width: 768px) {
+    .about-img-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+}
 
 html[dir="ltr"] .about-card { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .about-card {
