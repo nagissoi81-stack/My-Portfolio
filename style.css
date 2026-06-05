@@ -19,14 +19,14 @@ html {
     scroll-behavior: smooth;
 }
 
-.video-background {
-    position: fixed; 
-    right: 0;
-    bottom: 0;
-    min-width: 100%; 
-    min-height: 100%;
-    z-index: -2; 
-    object-fit: cover;
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: #0a0e1a;
 }
 
 .overlay {
@@ -235,70 +235,79 @@ html[dir="rtl"] .icon-margin { margin-left: 1rem; }
 }
 .social-link-custom:hover { background-color: rgba(255,255,255,0.1); }
 
+/* ===== Mobile - All Fixes ===== */
 @media (max-width: 768px) {
-    .whatsapp-float span { display: none !important; }
-    .whatsapp-float { padding: 12px; }
-    footer { padding-bottom: 40px; }
-}
 
-html[dir="rtl"] .btn i {
-    margin-right: 0 !important;
-    margin-left: 0.25rem !important;
-}
-/* ===== Mobile Typography Fix ===== */
-@media (max-width: 768px) {
+    html {
+        font-size: 18px !important;
+    }
+
+    body {
+        font-size: 1.1rem !important;
+    }
+
+    /* Hero */
     .hero-section h1,
     .hero-section .display-4 {
-        font-size: 1.8rem !important;
-        line-height: 1.3;
+        font-size: 2.4rem !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
     }
 
     .hero-section .lead {
-        font-size: 0.95rem !important;
+        font-size: 1.1rem !important;
+        line-height: 1.8 !important;
     }
 
     .hero-section p.fs-6 {
-        font-size: 0.75rem !important;
+        font-size: 0.85rem !important;
     }
 
+    /* About */
     .about-card .fs-2 {
-        font-size: 1.4rem !important;
+        font-size: 1.8rem !important;
+        font-weight: 700 !important;
     }
 
     .about-card .fs-5 {
-        font-size: 0.9rem !important;
+        font-size: 1.05rem !important;
+        line-height: 1.8 !important;
     }
 
+    /* Headings */
     h2.display-6 {
-        font-size: 1.5rem !important;
+        font-size: 2rem !important;
+        font-weight: 800 !important;
     }
 
     h2.display-5 {
-        font-size: 1.4rem !important;
+        font-size: 1.9rem !important;
+        font-weight: 800 !important;
+    }
+
+    h4, .card h4, .project-card h4 {
+        font-size: 1.3rem !important;
+        font-weight: 700 !important;
+    }
+
+    p, .card p, .project-card p {
+        font-size: 1rem !important;
+        line-height: 1.7 !important;
+    }
+
+    .small, p.small {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
     }
 
     .skill-card p.small {
-        font-size: 0.7rem !important;
+        font-size: 0.8rem !important;
     }
 
-    section {
-        padding: 25px 0;
-    }
-
-    .hero-section {
-        min-height: 50vh;
-        padding: 40px 15px !important;
-    }
-}
-/* تحسين وضوح وتباين نصوص وصف المشاريع */
-.project-desc-text {
-    color: rgba(255, 255, 255, 0.85) !important;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin-top: 10px;
-    margin-bottom: 15px;
-    font-weight: 400;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* إضافة ظل خفيف خلف النص لزيادة حدة القراءة فوق الخلفيات المتحركة */
+    /* WhatsApp & Footer */
+    .whatsapp-float span { display: none !important; }
+    .whatsapp-float { padding: 12px; }
+    footer { padding-bottom: 40px; }
 }
 /* إصلاح نصوص وصف المشاريع */
 .project-card p.small {
