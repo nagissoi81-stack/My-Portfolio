@@ -4,7 +4,9 @@
     --light-bg: #f4f7f6;
     --accent-blue: #0dcaf0;
 }
-
+.text-purple {
+    color: #7952b3 !important;
+}
 /* التنسيقات العامة */
 p, h1, h2, h3, h4, h5, h6, li, span:not(.text-primary):not(.typing-text) {
     color: white !important;
