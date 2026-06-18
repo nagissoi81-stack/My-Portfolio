@@ -109,6 +109,7 @@ const translations = {
 
 // تحديد اللغة الافتراضية بناءً على التفضيل المحفوظ أو الانجليزية كخيار افتراضي
 let currentLang = localStorage.getItem('themeLanguage') || 'en';
+let updateClockInstance = null;
 
 document.addEventListener('DOMContentLoaded', function() {
     // تشغيل مكتبة الانميشن AOS إن وجدت
@@ -120,6 +121,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // تطبيق الترجمة فور تحميل الصفحة
     applyTranslations(currentLang);
+    
+    // تشغيل الساعة الحية لتفادي الأكواد المضمنة
+    initLiveClock();
 
     // الاستماع لزر تحويل اللغة
     if (langSwitcherBtn) {
@@ -172,8 +176,28 @@ function applyTranslations(lang) {
             element.textContent = translations[lang][key];
         }
     });
+
+    // تحديث الساعة الحية فوراً عند تغيير اللغة
+    if (typeof updateClockInstance === 'function') {
+        updateClockInstance();
+    }
 }
-// ===== Particle Animation =====
+
+// دالة الساعة الحية لتفادي استخدام الأكواد المضمنة (متوافقة مع CSP)
+function initLiveClock() {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+    const el = document.getElementById('live-clock');
+    if (!el) return;
+
+    updateClockInstance = function() {
+        const siteLanguage = document.documentElement.lang || 'ar'; 
+        el.innerText = new Date().toLocaleDateString(siteLanguage, options);
+    };
+    
+    updateClockInstance();
+    setInterval(updateClockInstance, 1000);
+}
+// ===== Particle Animation (Optimized) =====
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 
@@ -185,8 +209,12 @@ window.addEventListener('resize', () => {
     canvas.height = window.innerHeight;
 });
 
-const PARTICLE_COUNT = 80;
+// تقليل عدد الجزيئات على الهواتف لتخفيف الحمل على المعالج وتحسين مقياس INP/TBT
+const PARTICLE_COUNT = window.innerWidth < 768 ? 35 : 80;
 const particles = [];
+
+// احترام رغبة المستخدم في تقليل الحركة المفعّلة بنظام التشغيل
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 class Particle {
     constructor() { this.reset(); }
@@ -200,6 +228,7 @@ class Particle {
         this.color = Math.random() > 0.5 ? '13, 110, 253' : '13, 202, 240';
     }
     update() {
+        if (prefersReducedMotion) return; // منع الحركة في حالة تفعيل خيار تقليل الحركة
         this.x += this.vx;
         this.y += this.vy;
         if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
@@ -218,16 +247,29 @@ for (let i = 0; i < PARTICLE_COUNT; i++) {
 }
 
 function drawConnections() {
+    const maxDistance = 85; // تقليص مسافة الترابط لتقليل الخطوط وتحسين المظهر والأداء
+    const maxDistanceSq = maxDistance * maxDistance;
+
     for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 120) {
+            const p2 = particles[j];
+            const dx = p1.x - p2.x;
+            
+            // تحقق أولي سريع لتخطي حساب المسافة المتعامدة والمربعة للجسيمات البعيدة O(N)
+            if (Math.abs(dx) > maxDistance) continue;
+            
+            const dy = p1.y - p2.y;
+            if (Math.abs(dy) > maxDistance) continue;
+
+            const distSq = dx * dx + dy * dy;
+            if (distSq < maxDistanceSq) {
+                // حساب الجذر التربيعي فقط للجسيمات القريبة بالفعل، لتوفير موارد وحدة المعالجة المركزية
+                const dist = Math.sqrt(distSq);
                 ctx.beginPath();
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.strokeStyle = `rgba(13, 110, 253, ${0.15 * (1 - dist / 120)})`;
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(13, 110, 253, ${0.15 * (1 - dist / maxDistance)})`;
                 ctx.lineWidth = 0.5;
                 ctx.stroke();
             }
@@ -239,7 +281,17 @@ function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     particles.forEach(p => { p.update(); p.draw(); });
     drawConnections();
-    requestAnimationFrame(animate);
+    
+    // الاستمرار بالحركة فقط إن لم تكن ملغاة من إعدادات النظام للمستخدم
+    if (!prefersReducedMotion) {
+        requestAnimationFrame(animate);
+    }
 }
 
-animate();
+// رسم إطار واحد فقط ثابت في حالة تقليل الحركة، وإلا تشغيل الرسوم المتحركة
+if (prefersReducedMotion) {
+    particles.forEach(p => p.draw());
+    drawConnections();
+} else {
+    animate();
+}
